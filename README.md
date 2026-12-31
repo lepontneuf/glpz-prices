@@ -7,6 +7,8 @@ Compare published cash prices for semaglutide and tirzepatide across US teleheal
 | JSON with listing counts, notes and nested records | [glpz-prices.json](glpz-prices.json) | [Download JSON](https://glpz.org/prices?format=json) |
 | CSV with one row per listing | [glpz-prices.csv](glpz-prices.csv) | [Download CSV](https://glpz.org/prices?format=csv) |
 
+[Explore the offers on Hugging Face](https://huggingface.co/datasets/bmadiuk/glpz-prices) · [Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lepontneuf%2Fglpz-prices/versions/latest)
+
 Use [GLPz price data](https://glpz.org/price-data) for the API guide, dated editions and corrections. See the [price directory](https://glpz.org/prices), [payment examples](https://glpz.org/prices?format=md) or [changes since the baseline](https://glpz.org/prices?format=changes). The snapshot reflects the last repository refresh. Check the date on each row before quoting a price.
 
 ## Query the public API
