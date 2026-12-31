@@ -1,0 +1,22 @@
+name: Publish GLPz MCP listing
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'lepontneuf/glpz-prices'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify and run the official publisher
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 90 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.63/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

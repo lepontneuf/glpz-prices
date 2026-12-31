@@ -1,0 +1,50 @@
+# GLPz US GLP-1 prices, fees and pharmacy coverage
+
+Compare published cash prices for semaglutide and tirzepatide across US telehealth providers. Each listing includes its source and check date. Where the evidence supports it, GLPz separates the advertised price, first payment, next payment and estimated annual cost.
+
+| Get the data | Repository snapshot | Latest public export |
+| --- | --- | --- |
+| JSON with listing counts, notes and nested records | [glpz-prices.json](glpz-prices.json) | [Download JSON](https://glpz.org/prices?format=json) |
+| CSV with one row per listing | [glpz-prices.csv](glpz-prices.csv) | [Download CSV](https://glpz.org/prices?format=csv) |
+
+Use [GLPz price data](https://glpz.org/price-data) for the API guide, dated editions and corrections. See the [price directory](https://glpz.org/prices), [payment examples](https://glpz.org/prices?format=md) or [changes since the baseline](https://glpz.org/prices?format=changes). The snapshot reflects the last repository refresh. Check the date on each row before quoting a price.
+
+## Query the public API
+
+[OpenAPI specification](openapi.json) · [APIs.json](apis.json) · [MCP server manifest](server.json)
+
+[Search GLPz prices](https://glpz.org/api/quotes?drug=tirzepatide&state=FL&no_membership=true&limit=5) for tirzepatide listings with confirmed absence of a membership fee in Florida. No API key is required. Keep patient details and prescriptions out of queries.
+
+```sh
+curl -fsS 'https://glpz.org/api/quotes?drug=tirzepatide&state=FL&no_membership=true&limit=5'
+```
+
+Results are alphabetical. Pass the returned `next_offset` as `offset` until it is null. The default page size is 10 and the maximum is 25. Other filters include `provider`, `pharmacy`, `choice`, `dose_mg` with `drug`, `supply` and `quote_id`. False confirmation flags mean the condition could not be established.
+
+For a remote MCP client, use Streamable HTTP at `https://glpz.org/api/mcp` and the read-only tool `search_glpz_prices` with the same filters.
+
+## Read a listing
+
+The JSON object contains `records`, `companies`, `listings`, `notes` and `baseline`. The baseline identifies the reference edition for tracking changes. Each CSV row corresponds to a JSON record. Parse the CSV with a CSV reader before decoding the JSON arrays in `fees` and `coverage`.
+
+| Fields | Meaning |
+| --- | --- |
+| `quote_id`, `provider`, `category` | A listing identifier, company and listing type. A company plan and a pharmacy route can describe the same offer. |
+| `medication`, `dose`, `formula`, `pharmacy`, `tier`, `limited` | Product, dose terms, formulation, pharmacy, plan tier and limited-supply flag. |
+| `listed_usd`, `basis`, `supply` | Advertised amount and what it buys. Separate monthly rates from full package charges. Four weeks and one calendar month differ. |
+| `first_usd`, `next_usd`, `next_terms`, `fees` | Known payment sequence and fees. A next payment can be a membership charge. Check the terms before adding fees to a total. |
+| `year_usd`, `year_basis` | Estimated cost and calculation assuming unchanged price and eligibility. |
+| `coverage`, `terms`, `expires` | Geographic rules, eligibility, other conditions and any stated expiry. A listed route cannot guarantee fulfillment. |
+| `checked`, `source`, `citation`, `live` | Date checked, provider evidence, dated GLPz record when available and current listing link. |
+
+Amounts are in US dollars. Missing fields mean unknown or inapplicable. Never substitute zero. Confirm pricing and eligibility directly with the provider. GLPz provides information only.
+
+## Cite and verify
+
+Credit GLPz and include the provider, medication, dose, pharmacy when known, supply, fees and check date. Link to the dated `citation` when present, otherwise identify the `live` link as subject to change. See an [archived payment example](https://glpz.org/prices?edition=2026-12-31&quote=q-0e97b57940412fe7).
+
+[Review methods](https://glpz.org/how-we-review) · [Corrections](https://glpz.org/corrections) · [Terms of use](https://glpz.org/terms)
+
+## Refresh the local snapshot
+
+Run `python3 refresh.py` with Python 3.9 or newer and curl installed. The script downloads both public exports from GLPz, checks their structure and compares every row before replacing the local files. Review any differences before publishing a new snapshot.

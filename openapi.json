@@ -1,0 +1,220 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GLPz US GLP-1 price search",
+    "version": "1.0.0",
+    "description": "Search published US GLP-1 prices, fees and pharmacy restrictions. Use only public plan filters, never patient details. Results are listings, not clinical advice or guaranteed availability. Cite the dated URL when available and keep the supply, basis, checked date and fees together.",
+    "termsOfService": "https://glpz.org/terms"
+  },
+  "servers": [
+    {
+      "url": "https://glpz.org"
+    }
+  ],
+  "paths": {
+    "/api/quotes": {
+      "get": {
+        "operationId": "search_glpz_prices",
+        "summary": "Filter public prices and payment terms",
+        "description": "Use dose_mg with drug. Follow next_offset until null. Missing charges are unknown or inapplicable.",
+        "parameters": [
+          {
+            "name": "drug",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "semaglutide",
+                "tirzepatide"
+              ]
+            }
+          },
+          {
+            "name": "dose_mg",
+            "in": "query",
+            "schema": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100,
+              "description": "Weekly dose in mg. Flat pricing appears only for GLPz comparison doses. A price range does not confirm a prescription or stock."
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AL",
+                "AK",
+                "AZ",
+                "AR",
+                "CA",
+                "CO",
+                "CT",
+                "DE",
+                "DC",
+                "FL",
+                "GA",
+                "HI",
+                "ID",
+                "IL",
+                "IN",
+                "IA",
+                "KS",
+                "KY",
+                "LA",
+                "ME",
+                "MD",
+                "MA",
+                "MI",
+                "MN",
+                "MS",
+                "MO",
+                "MT",
+                "NE",
+                "NV",
+                "NH",
+                "NJ",
+                "NM",
+                "NY",
+                "NC",
+                "ND",
+                "OH",
+                "OK",
+                "OR",
+                "PA",
+                "RI",
+                "SC",
+                "SD",
+                "TN",
+                "TX",
+                "UT",
+                "VT",
+                "VA",
+                "WA",
+                "WV",
+                "WI",
+                "WY",
+                "PR"
+              ]
+            }
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "description": "Company name contains this text"
+            }
+          },
+          {
+            "name": "pharmacy",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "description": "Pharmacy name contains this text"
+            }
+          },
+          {
+            "name": "supply",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 24,
+              "description": "Exact supply such as 4 weeks or 1 month"
+            }
+          },
+          {
+            "name": "choice",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "True requires a confirmed pharmacy choice. False allows all."
+            }
+          },
+          {
+            "name": "no_membership",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "True requires published evidence of no membership fee. False allows all."
+            }
+          },
+          {
+            "name": "quote_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^q-[0-9a-f]{16}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching public offers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "offset": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "next_offset": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "notes": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query or repeated filter"
+          },
+          "503": {
+            "description": "Price data unavailable"
+          }
+        }
+      }
+    }
+  }
+}

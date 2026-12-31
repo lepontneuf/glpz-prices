@@ -1,0 +1,125 @@
+{
+  "aid": "glpz.org:prices",
+  "name": "GLPz",
+  "description": "Public U.S. GLP-1 price listings with provider, pharmacy, supply, fee and source information. Listings are for research and do not guarantee fulfillment.",
+  "url": "https://raw.githubusercontent.com/lepontneuf/glpz-prices/main/apis.json",
+  "image": "https://glpz.org/vial.svg",
+  "created": "2026-12-31",
+  "modified": "2026-12-31",
+  "specificationVersion": "0.25",
+  "tags": [
+    "GLP-1",
+    "Semaglutide",
+    "Tirzepatide",
+    "Drug pricing",
+    "Telehealth",
+    "Pharmacies"
+  ],
+  "maintainers": [
+    {
+      "FN": "GLPz",
+      "email": "contact@glpz.org",
+      "url": "https://glpz.org/contact"
+    }
+  ],
+  "common": [
+    {
+      "type": "Website",
+      "url": "https://glpz.org/"
+    },
+    {
+      "type": "Documentation",
+      "url": "https://glpz.org/price-data"
+    },
+    {
+      "type": "Support",
+      "url": "https://glpz.org/contact"
+    },
+    {
+      "type": "TermsOfService",
+      "url": "https://glpz.org/terms"
+    },
+    {
+      "type": "PrivacyPolicy",
+      "url": "https://glpz.org/privacy"
+    },
+    {
+      "type": "LLMsTxt",
+      "url": "https://glpz.org/llms.txt",
+      "mediaType": "text/plain"
+    }
+  ],
+  "apis": [
+    {
+      "aid": "glpz.org:quotes",
+      "name": "GLPz Price Quotes API",
+      "description": "Search public offers by medication, weekly dose, state, provider, pharmacy, supply period and membership conditions. GET requests return paginated JSON without an API key. Send only plan filters and no personal information.",
+      "humanURL": "https://glpz.org/price-data",
+      "baseURL": "https://glpz.org/api/quotes",
+      "tags": [
+        "GLP-1",
+        "Prices",
+        "JSON",
+        "CSV"
+      ],
+      "properties": [
+        {
+          "type": "Documentation",
+          "url": "https://glpz.org/price-data"
+        },
+        {
+          "type": "x-price-json",
+          "name": "Current GLPz price records",
+          "url": "https://glpz.org/prices?format=json",
+          "mediaType": "application/json"
+        },
+        {
+          "type": "x-price-csv",
+          "name": "Current GLPz price table",
+          "url": "https://glpz.org/prices?format=csv",
+          "mediaType": "text/csv"
+        },
+        {
+          "type": "x-price-changes",
+          "name": "Changes since the published baseline",
+          "url": "https://glpz.org/prices?format=changes",
+          "mediaType": "application/json"
+        },
+        {
+          "type": "x-price-brief",
+          "name": "GLPz payment research brief",
+          "url": "https://glpz.org/prices?format=md",
+          "mediaType": "text/markdown"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/lepontneuf/glpz-prices/main/openapi.json",
+          "mediaType": "application/json"
+        }
+      ]
+    },
+    {
+      "aid": "glpz.org:prices-mcp",
+      "name": "GLPz Price Search MCP Server",
+      "description": "The read-only search_glpz_prices tool searches public offers through Streamable HTTP using JSON-RPC POST requests. It cannot place orders or evaluate prescriptions.",
+      "humanURL": "https://glpz.org/price-data",
+      "baseURL": "https://glpz.org/api/mcp",
+      "tags": [
+        "MCP",
+        "Model Context Protocol",
+        "GLP-1",
+        "Prices"
+      ],
+      "properties": [
+        {
+          "type": "Documentation",
+          "url": "https://glpz.org/price-data"
+        },
+        {
+          "type": "MCPServer",
+          "url": "https://glpz.org/api/mcp"
+        }
+      ]
+    }
+  ]
+}

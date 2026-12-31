@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lepontneuf/glpz-prices",
+  "title": "GLPz US GLP-1 Prices",
+  "description": "Search US GLP-1 prices by drug, dose, state, provider, pharmacy, supply and membership fees.",
+  "version": "1.0.0",
+  "websiteUrl": "https://glpz.org/price-data",
+  "repository": {"url": "https://github.com/lepontneuf/glpz-prices", "source": "github"},
+  "remotes": [{"type": "streamable-http", "url": "https://glpz.org/api/mcp"}]
+}
