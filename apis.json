@@ -2,7 +2,7 @@
   "aid": "glpz.org:prices",
   "name": "GLPz",
   "description": "Public U.S. GLP-1 price listings with provider, pharmacy, supply, fee and source information. Listings are for research and do not guarantee fulfillment.",
-  "url": "https://raw.githubusercontent.com/lepontneuf/glpz-prices/main/apis.json",
+  "url": "https://glpz.org/apis.json",
   "image": "https://glpz.org/vial.svg",
   "created": "2026-12-31",
   "modified": "2026-12-31",
@@ -47,6 +47,14 @@
       "type": "LLMsTxt",
       "url": "https://glpz.org/llms.txt",
       "mediaType": "text/plain"
+    },
+    {
+      "type": "GitHub",
+      "url": "https://github.com/lepontneuf/glpz-prices"
+    },
+    {
+      "type": "x-dataset",
+      "url": "https://huggingface.co/datasets/bmadiuk/glpz-prices"
     }
   ],
   "apis": [
@@ -93,7 +101,7 @@
         },
         {
           "type": "OpenAPI",
-          "url": "https://raw.githubusercontent.com/lepontneuf/glpz-prices/main/openapi.json",
+          "url": "https://glpz.org/openapi.json",
           "mediaType": "application/json"
         }
       ]
@@ -101,7 +109,7 @@
     {
       "aid": "glpz.org:prices-mcp",
       "name": "GLPz Price Search MCP Server",
-      "description": "The read-only search_glpz_prices tool searches public offers through Streamable HTTP using JSON-RPC POST requests. It cannot place orders or evaluate prescriptions.",
+      "description": "Eight read-only tools search and compare listings, providers, pharmacies, doses, payments, dated observations and the GLPz Price Index through Streamable HTTP. It cannot place orders or evaluate prescriptions.",
       "humanURL": "https://glpz.org/price-data",
       "baseURL": "https://glpz.org/api/mcp",
       "tags": [
@@ -118,6 +126,10 @@
         {
           "type": "MCPServer",
           "url": "https://glpz.org/api/mcp"
+        },
+        {
+          "type": "x-mcp-registry",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.lepontneuf%2Fglpz-prices/versions/latest"
         }
       ]
     }

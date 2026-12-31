@@ -23,7 +23,24 @@ curl -fsS 'https://glpz.org/api/quotes?drug=tirzepatide&state=FL&no_membership=t
 
 Results are alphabetical. Pass the returned `next_offset` as `offset` until it is null. The default page size is 10 and the maximum is 25. Other filters include `provider`, `pharmacy`, `choice`, `dose_mg` with `drug`, `supply` and `quote_id`. False confirmation flags mean the condition could not be established.
 
-For a remote MCP client, use Streamable HTTP at `https://glpz.org/api/mcp` and the read-only tool `search_glpz_prices` with the same filters.
+## Connect an MCP client
+
+Add `https://glpz.org/api/mcp` as a Streamable HTTP server. No credentials are needed. Use only public plan filters. Do not send patient data.
+
+[Import the Postman examples](glpz.postman_collection.json) · [Connector status](https://glama.ai/mcp/connectors/io.github.lepontneuf/glpz-prices) · [December 31 research snapshot](https://github.com/lepontneuf/glpz-prices/releases/tag/study-2026-12-31-r3)
+
+| Read-only tool | Purpose | Example input |
+| --- | --- | --- |
+| `search_glpz_prices` | Search listings by drug, state or fees | `{"drug": "semaglutide", "limit": 3}` |
+| `compare_providers` | Compare two to four companies for the same drug | `{"providers": ["Collective", "Embody"], "drug": "tirzepatide", "supply": "1 month"}` |
+| `get_provider_details` | Find a company’s plans, review and listed medical team | `{"provider": "Big Easy Weight Loss", "limit": 2}` |
+| `find_pharmacies` | Find documented pharmacy routes by destination | `{"state": "FL", "drug": "tirzepatide", "limit": 3}` |
+| `get_dose_prices` | Filter listings by weekly dose | `{"drug": "tirzepatide", "dose_mg": 5, "limit": 3}` |
+| `calculate_treatment_cost` | Look up initial, next, six-month and annual costs where known | `{"quote_id": "q-0e97b57940412fe7"}` |
+| `get_price_history` | See comparable dated records for one listing | `{"quote_id": "q-0e97b57940412fe7"}` |
+| `get_price_index` | Read published one-month starting price medians and sources | `{"drug": "semaglutide"}` |
+
+Use a current quote ID from search for payment and history requests. Same-day revisions count once. A single observation cannot establish a trend. The index covers a dated sample of package prices before separate fees.
 
 ## Read a listing
 

@@ -1,0 +1,330 @@
+{
+  "info": {
+    "name": "GLPz US GLP-1 Prices",
+    "description": "Read-only examples from GLPz. Use public plan filters only. Never enter patient information. Check supply, dose, fees, source and date before quoting a price. https://glpz.org/price-data",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Florida listings without a membership fee",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://glpz.org/api/quotes?drug=tirzepatide&state=FL&no_membership=true&limit=5",
+          "protocol": "https",
+          "host": [
+            "glpz",
+            "org"
+          ],
+          "path": [
+            "api",
+            "quotes"
+          ],
+          "query": [
+            {
+              "key": "drug",
+              "value": "tirzepatide"
+            },
+            {
+              "key": "state",
+              "value": "FL"
+            },
+            {
+              "key": "no_membership",
+              "value": "true"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "One-month semaglutide packages at 0.5 mg weekly",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://glpz.org/api/quotes?drug=semaglutide&dose_mg=0.5&supply=1+month&limit=5",
+          "protocol": "https",
+          "host": [
+            "glpz",
+            "org"
+          ],
+          "path": [
+            "api",
+            "quotes"
+          ],
+          "query": [
+            {
+              "key": "drug",
+              "value": "semaglutide"
+            },
+            {
+              "key": "dose_mg",
+              "value": "0.5"
+            },
+            {
+              "key": "supply",
+              "value": "1 month"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Look up a price record with its payment terms",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://glpz.org/api/quotes?quote_id=q-0e97b57940412fe7",
+          "protocol": "https",
+          "host": [
+            "glpz",
+            "org"
+          ],
+          "path": [
+            "api",
+            "quotes"
+          ],
+          "query": [
+            {
+              "key": "quote_id",
+              "value": "q-0e97b57940412fe7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Discover available tools",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 4,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+        }
+      }
+    },
+    {
+      "name": "Search listings by drug, state or fees",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 5,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_glpz_prices\",\n    \"arguments\": {\n      \"drug\": \"semaglutide\",\n      \"limit\": 3\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Compare two to four companies for the same drug",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 6,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"compare_providers\",\n    \"arguments\": {\n      \"providers\": [\n        \"Collective\",\n        \"Embody\"\n      ],\n      \"drug\": \"tirzepatide\",\n      \"supply\": \"1 month\"\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Find a company’s plans, review and listed medical team",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_provider_details\",\n    \"arguments\": {\n      \"provider\": \"Big Easy Weight Loss\",\n      \"limit\": 2\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Find documented pharmacy routes by destination",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 8,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"find_pharmacies\",\n    \"arguments\": {\n      \"state\": \"FL\",\n      \"drug\": \"tirzepatide\",\n      \"limit\": 3\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Filter listings by weekly dose",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 9,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_dose_prices\",\n    \"arguments\": {\n      \"drug\": \"tirzepatide\",\n      \"dose_mg\": 5,\n      \"limit\": 3\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Look up initial, next, six-month and annual costs where known",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 10,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"calculate_treatment_cost\",\n    \"arguments\": {\n      \"quote_id\": \"q-0e97b57940412fe7\"\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "See comparable dated records for one listing",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 11,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_price_history\",\n    \"arguments\": {\n      \"quote_id\": \"q-0e97b57940412fe7\"\n    }\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Read published one-month starting price medians and sources",
+      "request": {
+        "method": "POST",
+        "url": "https://glpz.org/api/mcp",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, text/event-stream"
+          },
+          {
+            "key": "MCP-Protocol-Version",
+            "value": "2025-11-25"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 12,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"get_price_index\",\n    \"arguments\": {\n      \"drug\": \"semaglutide\"\n    }\n  }\n}"
+        }
+      }
+    }
+  ]
+}
