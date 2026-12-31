@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import time
 
-HUB = "https://huggingface.co/datasets/bmadiuk/glpz-prices/resolve/main"
+HUB = "https://huggingface.co/datasets/glpz/glpz-prices/resolve/main"
 FILES = ("glpz-prices.csv", "glpz-prices.json")
 
 

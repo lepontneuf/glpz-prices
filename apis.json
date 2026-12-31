@@ -54,7 +54,7 @@
     },
     {
       "type": "x-dataset",
-      "url": "https://huggingface.co/datasets/bmadiuk/glpz-prices"
+      "url": "https://huggingface.co/datasets/glpz/glpz-prices"
     }
   ],
   "apis": [
