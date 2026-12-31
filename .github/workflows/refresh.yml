@@ -1,0 +1,75 @@
+name: Refresh GLPz prices
+on:
+  schedule:
+    - cron: '37 14 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: glpz-public-prices
+  cancel-in-progress: false
+permissions: {}
+
+jobs:
+  snapshot:
+    if: github.repository == 'lepontneuf/glpz-prices' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Download and cross-check the two public files
+        run: python3 refresh.py
+      - name: Publish changed files together
+        id: publish
+        run: |
+          set -euo pipefail
+          git add -- glpz-prices.csv glpz-prices.json
+          if git diff --cached --quiet; then
+            echo "GitHub snapshot already current."
+          else
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh validated GLPz price data'
+            git push origin HEAD:main
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  mirror:
+    needs: snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.snapshot.outputs.revision }}
+          persist-credentials: false
+      - name: Check both public Hugging Face downloads
+        id: compare
+        run: |
+          set -euo pipefail
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$(git rev-parse HEAD)" ]]; then
+            echo "::error::The snapshot is no longer current. Run the workflow again from main."
+            exit 1
+          fi
+          python3 mirror.py
+      - name: Sync only the price files using short-lived credentials
+        if: steps.compare.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: huggingface/hub-sync@0a256d5f9129c1073dcd6ed93daf1a501cf98462 # v0.4.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: bmadiuk/glpz-prices
+          repo_type: dataset
+          trusted_publishing: true
+          delete_removed: false
+          include: |
+            glpz-prices.csv
+            glpz-prices.json
+      - name: Verify published files
+        if: steps.compare.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: python3 mirror.py --verify

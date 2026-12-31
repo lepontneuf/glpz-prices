@@ -50,3 +50,9 @@ Credit GLPz and include the provider, medication, dose, pharmacy when known, sup
 ## Refresh the local snapshot
 
 Run `python3 refresh.py` with Python 3.9 or newer and curl installed. The script downloads both public exports from GLPz, checks their structure and compares every row before replacing the local files. Review any differences before publishing a new snapshot.
+
+## Daily updates
+
+[Refresh GLPz prices](https://github.com/lepontneuf/glpz-prices/actions/workflows/refresh.yml) is scheduled for 14:37 UTC each day. It compares the public JSON and CSV field by field. A failed check stops publication. Changed files land together in one commit. The next step compares both Hugging Face downloads with that commit even when GitHub was already current. It repairs missing or different files and checks the downloads again.
+
+Only the two price files are mirrored. The dataset card stays independent. Hugging Face authorizes this workflow on main using short-lived credentials. A manual run also exercises publication when the files already match. The source dates in the records describe when prices were checked. Running this workflow does not change those dates.
