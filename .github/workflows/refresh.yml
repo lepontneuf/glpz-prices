@@ -19,7 +19,7 @@ jobs:
     outputs:
       revision: ${{ steps.publish.outputs.revision }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Download and cross-check the two public files
         run: python3 refresh.py
       - name: Publish changed files together
@@ -45,7 +45,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           ref: ${{ needs.snapshot.outputs.revision }}
           persist-credentials: false
